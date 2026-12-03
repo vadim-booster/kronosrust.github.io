@@ -398,6 +398,56 @@
       margin-bottom: 18px;
     }
 
+    /* Выпадающее меню для кнопки Скачать */
+    .download-dropdown {
+      position: relative;
+      display: inline-block;
+      margin-bottom: 10px;
+    }
+
+    .download-menu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      min-width: 240px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 8px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.75);
+      z-index: 500;
+    }
+
+    .download-dropdown.open .download-menu {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .download-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      border-radius: 8px;
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .download-option:hover {
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent-ice);
+    }
+
+    .download-option span {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
     .launcher-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -433,7 +483,7 @@
       border-left: 4px solid var(--accent-orange);
       border-radius: 10px;
       padding: 14px 18px;
-      margin-top: 20px;
+      margin-top: 14px;
       color: #ffd8c2;
       font-size: 14px;
     }
@@ -726,8 +776,8 @@
       <h3>KRONOS RUST Launcher (46.8 МБ)</h3>
 
       <ol class="launcher-steps">
-        <li>Нажмите на кнопку «Скачать с зеркала MEGA» — вас перекинет на страницу облачного хранилища.</li>
-        <li>На странице зеркала нажмите зелёную кнопку «Скачать» (Download) и дождитесь загрузки файла.</li>
+        <li>Нажмите на кнопку «Скачать» и выберите удобное зеркало из списка.</li>
+        <li>Скачайте файл установщика лаунчера и дождитесь завершения загрузки.</li>
         <li>Запустите установщик, выберите папку для игры (33 ГБ свободного места) и дождитесь скачивания клиента.</li>
       </ol>
 
@@ -735,11 +785,26 @@
         ОС: Windows 10 / 11 · Размер клиента: 33 ГБ · Минимум: i5-2300 · 6 ГБ ОЗУ · GTX 750
       </div>
 
-      <!-- Вставь сюда реальную ссылку на MEGA вместо "#" -->
-      <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary">⬇ Скачать с зеркала MEGA</a>
+      <div class="download-dropdown" id="downloadDropdown">
+        <button type="button" class="btn btn-primary" onclick="toggleDownloadMenu(event)">
+          ⬇ Скачать ▾
+        </button>
+        <div class="download-menu">
+          <!-- Замените ссылки на свои -->
+          <a href="https://mega.nz/" target="_blank" rel="noopener noreferrer" class="download-option">
+            MEGA <span>Зеркало 1</span>
+          </a>
+          <a href="https://disk.yandex.ru/" target="_blank" rel="noopener noreferrer" class="download-option">
+            Яндекс Диск <span>Зеркало 2</span>
+          </a>
+          <a href="https://drive.google.com/" target="_blank" rel="noopener noreferrer" class="download-option">
+            Google Диск <span>Зеркало 3</span>
+          </a>
+        </div>
+      </div>
 
       <div class="vpn-warning">
-        <strong>⚠️ Важно для игроков из РФ:</strong> Если вы находитесь в зоне РФ, перед переходом по ссылке обязательно включите VPN, чтобы зеркало MEGA открылось и позволило скачать установщик игры.
+        <strong>⚠️ Важно для игроков из РФ:</strong> Если не открывается зеркало MEGA, выберите в меню <strong>Яндекс Диск</strong> или <strong>Google Диск</strong> либо включите VPN.
       </div>
 
       <div class="launcher-grid">
@@ -794,7 +859,7 @@
 
     <details>
       <summary>Не открывается зеркало MEGA или не качается лаунчер</summary>
-      <p>Если вы находитесь в РФ, включите любой VPN перед нажатием на кнопку скачивания. После перехода на сайт MEGA нажмите кнопку «Скачать» (Download) и дождитесь завершения загрузки архива/установщика.</p>
+      <p>Если вы находитесь в РФ и не открывается MEGA, выберите в меню кнопки «Скачать» зеркало Яндекс Диск или Google Диск либо включите VPN.</p>
     </details>
 
     <details>
@@ -860,6 +925,16 @@
         alert('Команда для консоли (F1): ' + ipText);
       });
     }
+
+    function toggleDownloadMenu(event) {
+      event.stopPropagation();
+      document.getElementById('downloadDropdown').classList.toggle('open');
+    }
+
+    document.addEventListener('click', () => {
+      const dropdown = document.getElementById('downloadDropdown');
+      if (dropdown) dropdown.classList.remove('open');
+    });
 
     function openLightbox(src, alt) {
       const lb = document.getElementById('lightbox');
