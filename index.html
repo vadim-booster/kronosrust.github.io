@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0e14">
   <title>KRONOS RUST — 286 Devblog | Зимний сезон</title>
   <link rel="icon" type="image/webp" href="avatar.webp">
   <meta property="og:title" content="KRONOS RUST — 286 Devblog">
@@ -29,6 +30,7 @@
 
     html {
       scroll-behavior: smooth;
+      scroll-padding-top: 84px;
     }
 
     body {
@@ -37,6 +39,17 @@
       color: var(--text-main);
       line-height: 1.6;
       overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
     }
 
     /* Эффект падающего снега */
@@ -51,11 +64,11 @@
     }
 
     /* Навигация */
-    header {
+    header.topbar {
       position: sticky;
       top: 0;
       z-index: 1000;
-      background: rgba(11, 14, 20, 0.85);
+      background: rgba(11, 14, 20, 0.88);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-color);
       padding: 12px 20px;
@@ -75,8 +88,6 @@
       display: flex;
       align-items: center;
       gap: 12px;
-      text-decoration: none;
-      color: var(--text-main);
       font-weight: 800;
       font-size: 20px;
       letter-spacing: 1px;
@@ -93,20 +104,23 @@
 
     .nav-links {
       display: flex;
-      gap: 20px;
+      gap: 6px;
       flex-wrap: wrap;
     }
 
     .nav-links a {
       color: var(--text-muted);
-      text-decoration: none;
       font-size: 14px;
       font-weight: 600;
-      transition: color 0.2s;
+      padding: 8px 12px;
+      border-radius: 8px;
+      transition: color 0.2s, background 0.2s;
     }
 
-    .nav-links a:hover {
-      color: var(--accent-ice);
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #fff;
+      background: rgba(56, 189, 248, 0.14);
     }
 
     .nav-actions {
@@ -121,37 +135,48 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 10px 20px;
+      padding: 10px 18px;
       border-radius: 8px;
       font-weight: 700;
       font-size: 14px;
-      text-decoration: none;
-      cursor: pointer;
-      border: none;
+      border: 1px solid transparent;
       transition: all 0.25s ease;
     }
 
     .btn-primary {
       background: linear-gradient(135deg, var(--accent-orange), #d93800);
       color: #fff;
-      box-shadow: 0 4px 20px rgba(255, 85, 0, 0.4);
+      box-shadow: 0 4px 20px rgba(255, 85, 0, 0.35);
     }
 
     .btn-primary:hover {
       background: linear-gradient(135deg, var(--accent-orange-hover), #ff4400);
       transform: translateY(-2px);
-      box-shadow: 0 6px 25px rgba(255, 85, 0, 0.6);
+      box-shadow: 0 6px 25px rgba(255, 85, 0, 0.55);
     }
 
     .btn-ice {
       background: rgba(56, 189, 248, 0.12);
       color: var(--accent-ice);
-      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-color: rgba(56, 189, 248, 0.35);
     }
 
     .btn-ice:hover {
-      background: rgba(56, 189, 248, 0.25);
+      background: rgba(56, 189, 248, 0.24);
       transform: translateY(-2px);
+    }
+
+    .btn-ghost {
+      background: var(--bg-card);
+      color: var(--text-muted);
+      border-color: var(--border-color);
+    }
+
+    .btn-ghost:hover,
+    .btn-ghost.active {
+      background: var(--accent-orange);
+      border-color: var(--accent-orange);
+      color: #fff;
     }
 
     /* Первый экран (Hero) */
@@ -163,12 +188,12 @@
       justify-content: center;
       text-align: center;
       padding: 60px 20px;
-      background: linear-gradient(to bottom, rgba(11, 14, 20, 0.6), var(--bg-dark)),
+      background: linear-gradient(to bottom, rgba(11, 14, 20, 0.62), var(--bg-dark)),
                   url('background.webp') center/cover no-repeat;
     }
 
     .hero-content {
-      max-width: 800px;
+      max-width: 820px;
       z-index: 2;
     }
 
@@ -190,7 +215,7 @@
       font-weight: 900;
       letter-spacing: 2px;
       margin-bottom: 16px;
-      text-shadow: 0 4px 25px rgba(0, 0, 0, 0.8);
+      text-shadow: 0 4px 25px rgba(0, 0, 0, 0.85);
     }
 
     .hero h1 span {
@@ -201,7 +226,7 @@
       font-size: 18px;
       color: #e2e8f0;
       margin-bottom: 30px;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
     }
 
     .hero-buttons {
@@ -222,7 +247,7 @@
       display: inline-flex;
       align-items: center;
       gap: 12px;
-      background: rgba(19, 24, 34, 0.9);
+      background: rgba(19, 24, 34, 0.92);
       border: 1px solid var(--border-color);
       padding: 10px 18px;
       border-radius: 10px;
@@ -249,16 +274,16 @@
       max-width: 1200px;
       margin: 70px auto;
       padding: 0 20px;
-      scroll-margin-top: 80px;
+      scroll-margin-top: 84px;
     }
 
     .section-title {
       text-align: center;
-      margin-bottom: 40px;
+      margin-bottom: 36px;
     }
 
     .section-title h2 {
-      font-size: 32px;
+      font-size: clamp(28px, 4vw, 38px);
       font-weight: 800;
       margin-bottom: 8px;
     }
@@ -294,6 +319,16 @@
       border-color: var(--accent-ice);
     }
 
+    .card small {
+      display: inline-block;
+      color: var(--accent-ice);
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 11px;
+      letter-spacing: 0.8px;
+      margin-bottom: 8px;
+    }
+
     .card h3 {
       font-size: 20px;
       margin-bottom: 10px;
@@ -305,7 +340,7 @@
       font-size: 14px;
     }
 
-    /* Галерея артов и фото */
+    /* Галерея артов */
     .art-card {
       background: var(--bg-card);
       border: 1px solid var(--border-color);
@@ -343,7 +378,15 @@
       font-size: 14px;
     }
 
-    /* Плагины */
+    /* Плагины и фильтры */
+    .plugin-filters {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
     .plugins-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -355,11 +398,12 @@
       border: 1px solid var(--border-color);
       border-radius: 12px;
       padding: 18px;
-      transition: border-color 0.2s;
+      transition: border-color 0.2s, transform 0.2s;
     }
 
     .plugin-item:hover {
       border-color: var(--accent-ice);
+      transform: translateY(-2px);
     }
 
     .plugin-item h4 {
@@ -373,135 +417,382 @@
       font-size: 13px;
     }
 
-    /* Блок лаунчера и скриншоты */
-    .launcher-box {
+    /* Календарь вайпов */
+    .wipe-cal-wrap {
       background: var(--bg-card);
       border: 1px solid var(--border-color);
-      border-radius: 16px;
-      padding: 28px;
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
     }
 
-    .launcher-steps {
-      margin: 18px 0 22px 20px;
-      color: var(--text-main);
-      font-size: 15px;
-    }
-
-    .launcher-steps li {
-      margin-bottom: 10px;
-      color: #cbd5e1;
-    }
-
-    .launcher-meta {
-      color: var(--text-muted);
-      font-size: 13px;
+    .wipe-cal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
       margin-bottom: 18px;
+      flex-wrap: wrap;
     }
 
-    /* Выпадающее меню для кнопки Скачать */
-    .download-dropdown {
-      position: relative;
-      display: inline-block;
-      margin-bottom: 10px;
+    .wipe-cal-days {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(75px, 1fr));
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 4px;
     }
 
-    .download-menu {
-      display: none;
-      position: absolute;
-      top: calc(100% + 8px);
-      left: 0;
-      min-width: 240px;
-      background: var(--bg-card);
+    .wipe-cal-day {
+      min-height: 106px;
       border: 1px solid var(--border-color);
-      border-radius: 12px;
-      padding: 8px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.75);
-      z-index: 500;
-    }
-
-    .download-dropdown.open .download-menu {
+      background: #0e131c;
+      border-radius: 14px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
-    }
-
-    .download-option {
-      display: flex;
       align-items: center;
-      justify-content: space-between;
-      padding: 10px 14px;
-      border-radius: 8px;
-      color: var(--text-main);
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 600;
-      transition: background 0.2s, color 0.2s;
+      justify-content: center;
+      gap: 8px;
+      color: var(--text-muted);
+      padding: 10px 6px;
     }
 
-    .download-option:hover {
+    .wipe-cal-day strong {
+      font-size: 28px;
+      color: #fff;
+      line-height: 1;
+    }
+
+    .wipe-cal-dow {
+      font-size: 11px;
+      letter-spacing: 1.2px;
+      font-weight: 800;
+    }
+
+    .wipe-cal-day.is-today {
       background: rgba(56, 189, 248, 0.14);
+      border-color: var(--accent-ice);
       color: var(--accent-ice);
     }
 
-    .download-option span {
-      font-size: 12px;
-      color: var(--text-muted);
+    .wipe-cal-day.is-wipe {
+      background: linear-gradient(145deg, rgba(255, 85, 0, 0.22), #131822);
+      border-color: var(--accent-orange);
     }
 
-    .launcher-grid {
+    .wipe-cal-day.is-wipe::after {
+      content: "ВАЙП";
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.8px;
+      color: #fff;
+      background: var(--accent-orange);
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .wipe-countdown {
+      text-align: center;
+      margin-top: 18px;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    /* Блок лаунчера и карусель */
+    .dl-showcase {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 24px;
-      margin-top: 26px;
-    }
-
-    .launcher-shot {
-      background: rgba(11, 14, 20, 0.6);
+      grid-template-columns: 1.05fr 0.95fr;
+      background: var(--bg-card);
       border: 1px solid var(--border-color);
-      border-radius: 12px;
+      border-radius: 18px;
       overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
     }
 
-    .launcher-img {
-      width: 100%;
-      height: 220px;
-      object-fit: cover;
-      display: block;
-      cursor: zoom-in;
+    .dl-showcase-left {
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
     }
 
-    .launcher-shot-caption {
-      padding: 10px 14px;
-      font-size: 13px;
+    .dl-showcase-left h3 {
+      font-size: 26px;
+      margin-bottom: 10px;
+    }
+
+    .dl-showcase-left > p {
       color: var(--text-muted);
+      font-size: 14px;
     }
 
-    /* Плашка предупреждения VPN */
+    .dl-card-steps {
+      list-style: none;
+      margin: 22px 0;
+      display: grid;
+      gap: 14px;
+    }
+
+    .dl-card-steps li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      color: #cbd5e1;
+      font-size: 14px;
+    }
+
+    .dl-card-steps li > span {
+      font-weight: 800;
+      color: var(--accent-orange);
+      font-size: 13px;
+    }
+
+    .dl-card-steps code {
+      background: #0b0e14;
+      border: 1px solid var(--border-color);
+      padding: 2px 7px;
+      border-radius: 6px;
+      color: var(--accent-ice);
+    }
+
     .vpn-warning {
       background: rgba(255, 85, 0, 0.12);
       border: 1px solid rgba(255, 85, 0, 0.45);
       border-left: 4px solid var(--accent-orange);
       border-radius: 10px;
-      padding: 14px 18px;
-      margin-top: 14px;
+      padding: 12px 16px;
+      margin-top: 18px;
       color: #ffd8c2;
-      font-size: 14px;
+      font-size: 13px;
     }
 
     .vpn-warning strong {
       color: #ff7733;
     }
 
+    .dl-showcase-right {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 18px;
+      background: #0d111a;
+    }
+
+    .launcher-carousel {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      background: #080b11;
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      min-height: 270px;
+      overflow: hidden;
+    }
+
+    .carousel-slides {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .launcher-slide {
+      display: none;
+      width: 100%;
+      max-height: 300px;
+      object-fit: contain;
+      border-radius: 10px;
+      cursor: zoom-in;
+    }
+
+    .launcher-slide.active {
+      display: block;
+    }
+
+    .carousel-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 2;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border-color);
+      background: rgba(19, 24, 34, 0.92);
+      color: #fff;
+      font-size: 22px;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .carousel-arrow:hover {
+      background: var(--accent-orange);
+      border-color: var(--accent-orange);
+    }
+
+    .carousel-arrow.prev {
+      left: 10px;
+    }
+
+    .carousel-arrow.next {
+      right: 10px;
+    }
+
+    .carousel-dots {
+      position: absolute;
+      bottom: 10px;
+      display: flex;
+      gap: 8px;
+    }
+
+    .carousel-dot {
+      width: 9px;
+      height: 9px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: #475569;
+    }
+
+    .carousel-dot.active {
+      background: var(--accent-ice);
+    }
+
+    .dl-showcase-specs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      text-align: center;
+    }
+
+    .dl-showcase-specs div {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .dl-showcase-specs span {
+      color: var(--text-muted);
+      font-size: 11px;
+      text-transform: uppercase;
+    }
+
+    .dl-showcase-specs strong {
+      font-size: 13px;
+      color: #fff;
+    }
+
+    /* Модалка выбора зеркала */
+    .mirror-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .mirror-overlay.open {
+      display: flex;
+    }
+
+    .mirror-dialog {
+      width: min(100%, 400px);
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 30px 26px 26px;
+      position: relative;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.85);
+    }
+
+    .mirror-dialog h2 {
+      font-size: 22px;
+      text-align: center;
+      margin: 4px 0 22px;
+    }
+
+    .mirror-close {
+      position: absolute;
+      right: 14px;
+      top: 14px;
+      width: 34px;
+      height: 34px;
+      border: 1px solid var(--border-color);
+      border-radius: 50%;
+      background: #0e131c;
+      color: #fff;
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    .mirror-options {
+      display: grid;
+      gap: 12px;
+    }
+
+    .mirror-option {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 3px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      background: #0e131c;
+      border: 1px solid var(--border-color);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      transition: 0.2s;
+    }
+
+    .mirror-option:hover {
+      border-color: var(--accent-ice);
+      background: rgba(56, 189, 248, 0.1);
+    }
+
+    .mirror-sub {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .mirror-option.mega .mirror-sub {
+      color: #fbbf24;
+    }
+
+    .mirror-hint {
+      margin-top: 16px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+
     /* Системные требования */
     .req-list {
       list-style: none;
-      margin-top: 12px;
+      margin-top: 10px;
     }
 
     .req-list li {
-      padding: 6px 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border-color);
       font-size: 14px;
     }
 
@@ -509,15 +800,15 @@
       border-bottom: none;
     }
 
-    .req-list li strong {
-      color: var(--text-main);
+    .req-list li span {
+      color: var(--text-muted);
     }
 
     /* FAQ */
     details {
       background: var(--bg-card);
       border: 1px solid var(--border-color);
-      border-radius: 10px;
+      border-radius: 12px;
       padding: 16px 20px;
       margin-bottom: 12px;
     }
@@ -549,16 +840,16 @@
       font-size: 14px;
     }
 
-    /* Лайтбокс для просмотра фото */
+    /* Лайтбокс */
     .lightbox {
       position: fixed;
       inset: 0;
-      background: rgba(5, 8, 13, 0.9);
+      background: rgba(5, 8, 13, 0.92);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 20px;
-      z-index: 10000;
+      z-index: 10001;
       cursor: zoom-out;
     }
 
@@ -571,16 +862,15 @@
       max-height: 88vh;
       border-radius: 12px;
       border: 1px solid var(--accent-ice);
-      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.85);
     }
 
-    /* Праздничная ёлка с гирляндой в углу экрана */
+    /* Новогодняя ёлка */
     .xmas-tree {
       position: fixed;
       bottom: 15px;
       right: 18px;
       z-index: 9998;
-      width: 75px;
+      width: 72px;
       pointer-events: none;
       filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.7));
     }
@@ -598,14 +888,26 @@
       100% { opacity: 1; }
     }
 
-    /* Подвал */
     footer {
       border-top: 1px solid var(--border-color);
-      padding: 30px 20px;
+      padding: 28px 20px 95px;
       text-align: center;
       color: var(--text-muted);
       font-size: 14px;
       margin-top: 80px;
+    }
+
+    footer a {
+      color: var(--accent-ice);
+    }
+
+    @media (max-width: 820px) {
+      .dl-showcase {
+        grid-template-columns: 1fr;
+      }
+      .dl-showcase-specs {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
@@ -615,9 +917,9 @@
   <canvas id="snow-canvas"></canvas>
 
   <!-- Навигация -->
-  <header>
+  <header class="topbar" id="home">
     <div class="nav-container">
-      <a href="#" class="logo">
+      <a href="#home" class="logo">
         <img src="avatar.webp" alt="KRONOS RUST">
         <span>KRONOS RUST</span>
       </a>
@@ -626,14 +928,15 @@
         <a href="#about">О сервере</a>
         <a href="#atmosphere">Атмосфера</a>
         <a href="#plugins">Плагины</a>
+        <a href="#wipe">Вайпы</a>
         <a href="#start">Как начать</a>
         <a href="#requirements">Требования</a>
         <a href="#faq">Помощь</a>
       </nav>
 
       <div class="nav-actions">
-        <a href="#start" class="btn btn-primary">Скачать лаунчер</a>
-        <a href="#faq" class="btn btn-ice">Discord</a>
+        <a href="https://kronosrust.gamestores.app/" target="_blank" rel="noopener" class="btn btn-ice">Магазин</a>
+        <a href="https://discord.gg/kjgpKxjDTe" target="_blank" rel="noopener" class="btn btn-primary">Discord</a>
       </div>
     </div>
   </header>
@@ -641,13 +944,13 @@
   <!-- Главный экран -->
   <section class="hero">
     <div class="hero-content">
-      <div class="badge">❄️ 286 DEVBLOG · ЗИМНИЙ СЕЗОН</div>
+      <div class="badge">❄️ 286 DEVBLOG · 2024 · ЗИМНИЙ СЕЗОН</div>
       <h1>KRONOS <span>RUST</span></h1>
-      <p>Классическая версия Rust 286 Devblog с отличным FPS и стабильной работой даже на слабых ПК. Заходи, собирай ресурсы, стройся и побеждай в честном PvP.</p>
+      <p>286 Devblog (2024) — классическая версия Rust с отличным FPS и стабильной работой даже на слабых ПК. Заходи, собирай ресурсы, стройся и играй вместе с другими.</p>
 
       <div class="hero-buttons">
-        <a href="#start" class="btn btn-primary">⬇ Скачать лаунчер (46.8 МБ)</a>
-        <a href="#faq" class="btn btn-ice">💬 Discord проекта</a>
+        <a href="#start" class="btn btn-primary">⬇ Скачать клиент</a>
+        <a href="https://discord.gg/kjgpKxjDTe" target="_blank" rel="noopener" class="btn btn-ice">💬 Discord проекта</a>
       </div>
 
       <div class="ip-box" onclick="copyIP()" title="Нажмите, чтобы скопировать команду подключения">
@@ -666,16 +969,19 @@
 
     <div class="grid-3">
       <div class="card">
-        <h3>⚙️ 286 Devblog</h3>
-        <p>Классическая атмосфера девблога с отличной оптимизацией, высоким FPS и стабильной работой даже на слабых ноутбуках и мини-ПК.</p>
+        <small>Клиент игры</small>
+        <h3>⚙️ 286 Devblog (2024)</h3>
+        <p>Классическая версия 2024 года с отличным FPS и стабильной работой даже на слабых ноутбуках и ПК.</p>
       </div>
       <div class="card">
+        <small>Рейты сервера</small>
         <h3>⚡ Добыча и лут X2</h3>
-        <p>Ускоренная в 2 раза добыча ресурсов, компонентов и переработка руды. Быстрый старт после вайпа и сбалансированное PvP.</p>
+        <p>Ускоренная в 2 раза добыча ресурсов, компонентов и переработка руды. Быстрый старт после вайпа и честное PvP.</p>
       </div>
       <div class="card">
+        <small>Расписание</small>
         <h3>📅 Вайп и рестарты</h3>
-        <p>Вайп проходит в 15:00 по МСК (14:00 / 13:00 по Германии). Ежедневный технический рестарт сервера — в 04:15 утра.</p>
+        <p>• В 15:00 по МСК<br>• В 14:00 (13:00 зимой) по Германии<br>Рестарт сервера: ежедневно в 04:15 утра.</p>
       </div>
     </div>
   </section>
@@ -726,42 +1032,78 @@
   <section id="plugins">
     <div class="section-title">
       <h2>Популярные плагины</h2>
-      <p>Продуманные улучшения для комфортной игры</p>
+      <p>Небольшие улучшения, которые делают игру удобнее</p>
+    </div>
+
+    <div class="plugin-filters">
+      <button type="button" class="btn btn-ghost filter active" data-filter="all">Все</button>
+      <button type="button" class="btn btn-ghost filter" data-filter="team">Кланы</button>
+      <button type="button" class="btn btn-ghost filter" data-filter="teleport">Телепортация</button>
+      <button type="button" class="btn btn-ghost filter" data-filter="kits">Киты</button>
+      <button type="button" class="btn btn-ghost filter" data-filter="comfort">Удобство</button>
+      <button type="button" class="btn btn-ghost filter" data-filter="protect">Защита</button>
     </div>
 
     <div class="plugins-grid">
-      <div class="plugin-item">
+      <div class="plugin-item" data-category="team">
         <h4>🛡️ Кланы и система друзей</h4>
-        <p>Создавай клан, добавляй тиммейтов и контролируй карту вместе.</p>
+        <p>Создавай свой клан, приглашай тиммейтов и контролируй карту вместе.</p>
       </div>
-      <div class="plugin-item">
+      <div class="plugin-item" data-category="teleport">
         <h4>🌀 Телепортация и сетхомы</h4>
-        <p>Удобные точки дома (/sethome) и быстрый телепорт к друзьям (/tpr).</p>
+        <p>Удобные точки дома и быстрая телепортация к друзьям.</p>
       </div>
-      <div class="plugin-item">
+      <div class="plugin-item" data-category="kits">
         <h4>🎒 Киты и наборы (/kit)</h4>
-        <p>Стартовые наборы ресурсов и снаряжения для быстрого развития.</p>
+        <p>Стартовые наборы ресурсов и снаряжения для быстрого развития после вайпа.</p>
       </div>
-      <div class="plugin-item">
-        <h4>🎨 Бесплатные скины (/skin)</h4>
-        <p>Доступ ко всем скинам на оружие, одежду и строительные блоки.</p>
+      <div class="plugin-item" data-category="comfort">
+        <h4>🎨 Бесплатные скины</h4>
+        <p>Доступ к скинам на оружие, одежду и строительные блоки.</p>
       </div>
-      <div class="plugin-item">
+      <div class="plugin-item" data-category="comfort">
         <h4>🔥 Быстрая плавка и печи</h4>
         <p>Ускоренная переработка руды и автоматическое разделение ресурсов.</p>
       </div>
-      <div class="plugin-item">
+      <div class="plugin-item" data-category="comfort">
         <h4>🔨 Ремув и авто-двери</h4>
-        <p>Удобное удаление построек (/remove) и автозакрытие дверей.</p>
+        <p>Удобное удаление построек, автозакрытие дверей и помощь в управлении базой.</p>
       </div>
-      <div class="plugin-item">
+      <div class="plugin-item" data-category="protect">
         <h4>🚨 Рейд-блок и защита</h4>
         <p>Честная система рейд-блока и защита новичков в начале вайпа.</p>
       </div>
-      <div class="plugin-item">
+      <div class="plugin-item" data-category="comfort">
+        <h4>📦 Сортировка и стаки</h4>
+        <p>Увеличенные стаки предметов и быстрая сортировка лута.</p>
+      </div>
+      <div class="plugin-item" data-category="comfort">
         <h4>🚀 Буст FPS и пропуск ночи</h4>
         <p>Оптимизация кадров и голосование игроков за пропуск тёмной ночи.</p>
       </div>
+      <div class="plugin-item" data-category="protect">
+        <h4>🔔 Уведомления о рейдах</h4>
+        <p>Оповещения о рейде базы — чтобы не пропустить важное.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Календарь вайпов -->
+  <section id="wipe">
+    <div class="section-title">
+      <h2>Календарь вайпов</h2>
+      <p>Автоматическое расписание KRONOS RUST · 286</p>
+    </div>
+
+    <div class="wipe-cal-wrap">
+      <div class="wipe-cal-header">
+        <button type="button" class="btn btn-ghost" id="wipe-prev">← Предыдущая</button>
+        <strong id="wipe-week-label"></strong>
+        <button type="button" class="btn btn-ghost" id="wipe-next">Следующая →</button>
+      </div>
+
+      <div class="wipe-cal-days" id="wipe-days"></div>
+      <p class="wipe-countdown" id="wipe-countdown"></p>
     </div>
   </section>
 
@@ -769,51 +1111,47 @@
   <section id="start">
     <div class="section-title">
       <h2>Начни играть за пару минут</h2>
-      <p>Скачай официальный лаунчер, и он сам установит актуальный клиент игры</p>
+      <p>Установка клиента и подключение к серверу</p>
     </div>
 
-    <div class="launcher-box">
-      <h3>KRONOS RUST Launcher (46.8 МБ)</h3>
+    <div class="dl-showcase">
+      <div class="dl-showcase-left">
+        <h3>KRONOS RUST Launcher</h3>
+        <p>Лаунчер установит клиент и будет помогать поддерживать его в актуальном состоянии.</p>
 
-      <ol class="launcher-steps">
-        <li>Нажмите на кнопку «Скачать» и выберите удобное зеркало из списка.</li>
-        <li>Скачайте файл установщика лаунчера и дождитесь завершения загрузки.</li>
-        <li>Запустите установщик, выберите папку для игры (33 ГБ свободного места) и дождитесь скачивания клиента.</li>
-      </ol>
+        <ol class="dl-card-steps">
+          <li><span>01</span><div>Нажмите «Скачать лаунчер» и выберите удобное зеркало</div></li>
+          <li><span>02</span><div>Запустите <code>KRONOSRUSTLauncher.exe</code> и выберите папку</div></li>
+          <li><span>03</span><div>Дождитесь загрузки клиента и заходите на сервер</div></li>
+        </ol>
 
-      <div class="launcher-meta">
-        ОС: Windows 10 / 11 · Размер клиента: 33 ГБ · Минимум: i5-2300 · 6 ГБ ОЗУ · GTX 750
-      </div>
+        <div>
+          <button type="button" class="btn btn-primary" id="open-mirror-picker">⬇ Скачать лаунчер</button>
+        </div>
 
-      <div class="download-dropdown" id="downloadDropdown">
-        <button type="button" class="btn btn-primary" onclick="toggleDownloadMenu(event)">
-          ⬇ Скачать ▾
-        </button>
-        <div class="download-menu">
-          <a href="https://mega.nz/file/suclXLLB#tneg7Qk0WmrjELclUPK-8vjzKWWwDgYpDnCVqK-0qRA" target="_blank" rel="noopener noreferrer" class="download-option">
-            MEGA <span>Зеркало 1</span>
-          </a>
-          <a href="https://disk.yandex.ru/d/-iRY82uo4kv9TA" target="_blank" rel="noopener noreferrer" class="download-option">
-            Яндекс Диск <span>Зеркало 2</span>
-          </a>
-          <a href="https://drive.google.com/file/d/1svdw3EoATDJizj2CaDUxxIr4bIf1XMnh/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="download-option">
-            Google Диск <span>Зеркало 3</span>
-          </a>
+        <div class="vpn-warning">
+          <strong>⚠️ Важно для игроков из РФ:</strong> Для скачивания через MEGA требуется VPN — либо выберите зеркала <strong>Google Disk #1</strong> или <strong>Yandex Disk #2</strong>.
         </div>
       </div>
 
-      <div class="vpn-warning">
-        <strong>⚠️ Важно для игроков из РФ:</strong> Если не открывается зеркало MEGA, выберите в меню <strong>Яндекс Диск</strong> или <strong>Google Диск</strong> либо включите VPN.
-      </div>
-
-      <div class="launcher-grid">
-        <div class="launcher-shot">
-          <img src="launcher-main.webp" alt="Главное окно лаунчера KRONOS RUST" class="launcher-img" onclick="openLightbox(this.src, this.alt)">
-          <div class="launcher-shot-caption">Главное окно лаунчера — быстрый запуск и проверка обновлений</div>
+      <div class="dl-showcase-right">
+        <div class="launcher-carousel">
+          <button type="button" class="carousel-arrow prev" aria-label="Предыдущий скриншот">‹</button>
+          <div class="carousel-slides">
+            <img class="launcher-slide active" src="launcher-main.webp" alt="Главное окно лаунчера KRONOS RUST" onclick="openLightbox(this.src, this.alt)">
+            <img class="launcher-slide" src="launcher-settings.webp" alt="Настройки лаунчера KRONOS RUST" onclick="openLightbox(this.src, this.alt)">
+          </div>
+          <button type="button" class="carousel-arrow next" aria-label="Следующий скриншот">›</button>
+          <div class="carousel-dots">
+            <button type="button" class="carousel-dot active" aria-label="Скриншот 1"></button>
+            <button type="button" class="carousel-dot" aria-label="Скриншот 2"></button>
+          </div>
         </div>
-        <div class="launcher-shot">
-          <img src="launcher-settings.webp" alt="Настройки лаунчера KRONOS RUST" class="launcher-img" onclick="openLightbox(this.src, this.alt)">
-          <div class="launcher-shot-caption">Настройки лаунчера — выбор папки и параметров клиента</div>
+
+        <div class="dl-showcase-specs">
+          <div><span>ОС</span><strong>Windows 10 / 11</strong></div>
+          <div><span>Размер</span><strong>33 ГБ</strong></div>
+          <div><span>Минимум</span><strong>i5-2300 · 6 ГБ · GTX 750</strong></div>
         </div>
       </div>
     </div>
@@ -828,22 +1166,22 @@
 
     <div class="grid-2">
       <div class="card">
-        <h3>Минимальные (30–40+ FPS)</h3>
+        <h3>Минимальные (30–40 FPS)</h3>
         <ul class="req-list">
-          <li><strong>ОС:</strong> Windows 10 (64-bit)</li>
-          <li><strong>Процессор:</strong> Intel Core i3 / AMD FX-6300</li>
-          <li><strong>Оперативная память:</strong> 8 ГБ ОЗУ</li>
-          <li><strong>Видеокарта:</strong> NVIDIA GTX 750 Ti / AMD RX 560</li>
+          <li><span>ОС</span><strong>Windows 10 (64-bit)</strong></li>
+          <li><span>Процессор</span><strong>Intel Core i3 / AMD FX-6300</strong></li>
+          <li><span>Оперативная память</span><strong>8 GB ОЗУ</strong></li>
+          <li><span>Видеокарта</span><strong>NVIDIA GTX 750 Ti / AMD RX 560</strong></li>
         </ul>
       </div>
 
       <div class="card">
         <h3>Рекомендуемые (60+ FPS)</h3>
         <ul class="req-list">
-          <li><strong>ОС:</strong> Windows 10 / 11 (64-bit)</li>
-          <li><strong>Процессор:</strong> Intel Core i5-9400F / Ryzen 5 3600</li>
-          <li><strong>Оперативная память:</strong> 16 ГБ ОЗУ</li>
-          <li><strong>Видеокарта:</strong> NVIDIA GTX 1060 6GB / RTX 2060</li>
+          <li><span>ОС</span><strong>Windows 10 / 11 (64-bit)</strong></li>
+          <li><span>Процессор</span><strong>Intel Core i5-9400F / Ryzen 5 3600</strong></li>
+          <li><span>Оперативная память</span><strong>16 GB ОЗУ</strong></li>
+          <li><span>Видеокарта</span><strong>NVIDIA GTX 1060 6GB / RTX 2060</strong></li>
         </ul>
       </div>
     </div>
@@ -857,25 +1195,48 @@
     </div>
 
     <details>
-      <summary>Не открывается зеркало MEGA или не качается лаунчер</summary>
-      <p>Если вы находитесь в РФ и не открывается MEGA, выберите в меню кнопки «Скачать» зеркало Яндекс Диск или Google Диск либо включите VPN.</p>
-    </details>
-
-    <details>
       <summary>Windows ругается на файл лаунчера</summary>
-      <p>Скачивай установщик только по официальной ссылке на этом сайте. Windows SmartScreen часто предупреждает о новых игровых лаунчерах без платной цифровой подписи — нажми «Подробнее» → «Выполнить в любом случае».</p>
+      <p>Скачивай установщик только по официальной ссылке проекта. Если файл неизвестен системе, проверь источник и нажми «Подробнее» → «Выполнить в любом случае».</p>
     </details>
 
     <details>
       <summary>Лаунчер не запускается</summary>
-      <p>Установи .NET Framework 4.8, пакет Visual C++ Redistributable и DirectX. Затем перезагрузи компьютер и попробуй запустить лаунчер от имени администратора.</p>
+      <p>Установи .NET Framework 4.8, Visual C++ Redistributable и DirectX. Затем перезагрузи компьютер и попробуй запустить лаунчер от имени администратора.</p>
     </details>
 
     <details>
       <summary>Игра вылетает или медленно скачивается</summary>
-      <p>Проверь свободное место на диске (нужно минимум 35 ГБ), стабильность интернета и попробуй сменить зеркало скачивания в настройках лаунчера. Если не помогло — напиши в наш Discord.</p>
+      <p>Проверь свободное место на диске (нужно минимум 35 ГБ), стабильность интернета и обновления драйвера видеокарты. Если не помогло — напиши в Discord и приложи скриншот ошибки.</p>
+    </details>
+
+    <details>
+      <summary>Где посмотреть дату вайпа?</summary>
+      <p>Расписание находится в блоке «Календарь вайпов» на этой странице. Следи за объявлениями в Discord, если расписание изменится.</p>
     </details>
   </section>
+
+  <!-- Модалка выбора зеркала -->
+  <div class="mirror-overlay" id="mirror-picker" aria-hidden="true">
+    <div class="mirror-dialog" role="dialog" aria-modal="true" aria-labelledby="mirror-title">
+      <button type="button" class="mirror-close" id="close-mirror-picker" aria-label="Закрыть">×</button>
+      <h2 id="mirror-title">Выберите зеркало</h2>
+      <div class="mirror-options">
+        <a class="mirror-option" href="https://drive.google.com/file/d/1svdw3EoATDJizj2CaDUxxIr4bIf1XMnh/view?usp=sharing" target="_blank" rel="noopener">
+          Google Disk #1
+          <span class="mirror-sub">Основное зеркало</span>
+        </a>
+        <a class="mirror-option" href="https://disk.yandex.ru/d/-iRY82uo4kv9TA" target="_blank" rel="noopener">
+          Yandex Disk #2
+          <span class="mirror-sub">Быстрая загрузка</span>
+        </a>
+        <a class="mirror-option mega" href="https://mega.nz/file/suclXLLB#tneg7Qk0WmrjELclUPK-8vjzKWWwDgYpDnCVqK-0qRA" target="_blank" rel="noopener">
+          MEGA #3
+          <span class="mirror-sub">Для скачивания из РФ требуется VPN</span>
+        </a>
+      </div>
+      <p class="mirror-hint">Выберите удобное зеркало для скачивания лаунчера</p>
+    </div>
+  </div>
 
   <!-- Лайтбокс -->
   <div id="lightbox" class="lightbox" onclick="closeLightbox()">
@@ -885,15 +1246,11 @@
   <!-- Новогодняя ёлка с гирляндой -->
   <div class="xmas-tree" title="Зимний вайп KRONOS RUST">
     <svg viewBox="0 0 100 120" xmlns="http://www.w3.org/2000/svg">
-      <!-- Ствол -->
       <rect x="43" y="95" width="14" height="18" rx="2" fill="#5c3a21"/>
-      <!-- Ярусы ёлки -->
       <polygon points="50,12 22,48 78,48" fill="#15803d"/>
       <polygon points="50,32 16,72 84,72" fill="#166534"/>
       <polygon points="50,54 10,96 90,96" fill="#14532d"/>
-      <!-- Звезда -->
       <polygon points="50,4 53,11 61,11 55,16 57,23 50,19 43,23 45,16 39,11 47,11" fill="#facc15"/>
-      <!-- Гирлянда -->
       <circle class="bulb" cx="42" cy="36" r="3" fill="#ef4444"/>
       <circle class="bulb" cx="58" cy="40" r="3" fill="#38bdf8"/>
       <circle class="bulb" cx="34" cy="60" r="3" fill="#facc15"/>
@@ -905,16 +1262,16 @@
     </svg>
   </div>
 
-  <!-- Подвал -->
   <footer>
-    KRONOS RUST · 286 Devblog · Зимний сезон © 2026
+    KRONOS RUST · 286 DEVblog · Зимний сезон © 2026 ·
+    <a href="https://kronosrust.gamestores.app/" target="_blank" rel="noopener">Магазин</a> ·
+    <a href="https://discord.gg/kjgpKxjDTe" target="_blank" rel="noopener">Discord</a>
   </footer>
 
   <script>
     function copyIP() {
       const ipText = document.getElementById('ip-text').innerText;
       const statusEl = document.getElementById('copy-status');
-
       navigator.clipboard.writeText(ipText).then(() => {
         statusEl.textContent = '✅ Скопировано';
         setTimeout(() => {
@@ -924,16 +1281,6 @@
         alert('Команда для консоли (F1): ' + ipText);
       });
     }
-
-    function toggleDownloadMenu(event) {
-      event.stopPropagation();
-      document.getElementById('downloadDropdown').classList.toggle('open');
-    }
-
-    document.addEventListener('click', () => {
-      const dropdown = document.getElementById('downloadDropdown');
-      if (dropdown) dropdown.classList.remove('open');
-    });
 
     function openLightbox(src, alt) {
       const lb = document.getElementById('lightbox');
@@ -947,10 +1294,123 @@
       document.getElementById('lightbox').classList.remove('open');
     }
 
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeLightbox();
+    // Активный пункт меню при скролле
+    const navLinks = [...document.querySelectorAll('.nav-links a')];
+    const sections = navLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+        }
+      });
+    }, { rootMargin: '-25% 0px -65% 0px' });
+    sections.forEach(s => observer.observe(s));
+
+    // Фильтр плагинов
+    document.querySelectorAll('.filter').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter').forEach(x => x.classList.remove('active'));
+        btn.classList.add('active');
+        document.querySelectorAll('.plugin-item').forEach(card => {
+          card.style.display = (btn.dataset.filter === 'all' || card.dataset.category === btn.dataset.filter) ? '' : 'none';
+        });
+      });
     });
 
+    // Карусель скриншотов лаунчера
+    const launcherSlides = [...document.querySelectorAll('.launcher-slide')];
+    const launcherDots = [...document.querySelectorAll('.carousel-dot')];
+    let launcherIndex = 0;
+
+    function showLauncherSlide(i) {
+      if (!launcherSlides.length) return;
+      launcherIndex = (i + launcherSlides.length) % launcherSlides.length;
+      launcherSlides.forEach((s, n) => s.classList.toggle('active', n === launcherIndex));
+      launcherDots.forEach((d, n) => d.classList.toggle('active', n === launcherIndex));
+    }
+
+    document.querySelector('.carousel-arrow.prev')?.addEventListener('click', () => showLauncherSlide(launcherIndex - 1));
+    document.querySelector('.carousel-arrow.next')?.addEventListener('click', () => showLauncherSlide(launcherIndex + 1));
+    launcherDots.forEach((d, n) => d.addEventListener('click', () => showLauncherSlide(n)));
+
+    // Календарь вайпов
+    (() => {
+      const box = document.getElementById('wipe-days');
+      if (!box) return;
+      let offset = 0;
+      const names = ['ПН', 'ВТ', 'СР', 'ЧТ', 'ПТ', 'СБ', 'ВС'];
+
+      function render() {
+        const now = new Date();
+        const monday = new Date(now);
+        monday.setHours(0, 0, 0, 0);
+        monday.setDate(monday.getDate() - ((monday.getDay() + 6) % 7) + offset * 7);
+
+        document.getElementById('wipe-week-label').textContent =
+          monday.toLocaleDateString('ru-RU', { month: 'long', year: 'numeric' });
+
+        box.innerHTML = '';
+        for (let i = 0; i < 7; i++) {
+          const d = new Date(monday);
+          d.setDate(monday.getDate() + i);
+          const isToday = d.toDateString() === now.toDateString();
+          const isWipe = i === 4;
+          const el = document.createElement('div');
+          el.className = 'wipe-cal-day' + (isToday ? ' is-today' : '') + (isWipe ? ' is-wipe' : '');
+          el.innerHTML = `<span class="wipe-cal-dow">${names[i]}</span><strong>${d.getDate()}</strong>`;
+          box.append(el);
+        }
+
+        const next = new Date(now);
+        next.setHours(15, 0, 0, 0);
+        next.setDate(next.getDate() + ((5 - next.getDay() + 7) % 7));
+        if (next <= now) next.setDate(next.getDate() + 7);
+        const diff = next - now;
+        const days = Math.floor(diff / 86400000);
+        const hours = Math.floor(diff % 86400000 / 3600000);
+        const mins = Math.floor(diff % 3600000 / 60000);
+        document.getElementById('wipe-countdown').textContent =
+          `Следующий вайп: пятница, 15:00 (время вашего устройства). Осталось: ${days} дн. ${hours} ч. ${mins} мин.`;
+      }
+
+      document.getElementById('wipe-prev').onclick = () => { offset--; render(); };
+      document.getElementById('wipe-next').onclick = () => { offset++; render(); };
+      render();
+      setInterval(render, 60000);
+    })();
+
+    // Модалка выбора зеркала
+    (() => {
+      const modal = document.getElementById('mirror-picker');
+      const open = document.getElementById('open-mirror-picker');
+      const close = document.getElementById('close-mirror-picker');
+      if (!modal || !open || !close) return;
+
+      function show() {
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        close.focus();
+      }
+
+      function hide() {
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden', 'true');
+        open.focus();
+      }
+
+      open.addEventListener('click', show);
+      close.addEventListener('click', hide);
+      modal.addEventListener('click', e => { if (e.target === modal) hide(); });
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+          if (modal.classList.contains('open')) hide();
+          closeLightbox();
+        }
+      });
+      modal.querySelectorAll('.mirror-option').forEach(a => a.addEventListener('click', hide));
+    })();
+
+    // Падающий снег
     const canvas = document.getElementById('snow-canvas');
     const ctx = canvas.getContext('2d');
     let width = canvas.width = window.innerWidth;
